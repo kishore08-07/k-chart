@@ -113,7 +113,7 @@ export function renderSVG(stats, options = {}) {
 
       <!-- Languages -->
       <g transform="translate(0, 35)">
-         <text x="360" y="0" class="header">Top Languages</text>
+         <text x="360" y="0" class="header">Most Used Languages</text>
          <g transform="translate(0, 25)">
              ${langBars}
          </g>

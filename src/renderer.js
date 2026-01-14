@@ -1,27 +1,27 @@
 import { icons, themes } from './icons.js';
 
 export function renderSVG(stats, options = {}) {
-  const {
-    name,
-    totalCommitsThisYear,
-    totalContributionsThisYear,
-    totalContributionsAllTime,
-    totalPRs,
-    mergedPRs,
-    totalIssues,
-    languages,
-    currentStreak,
-    longestStreak,
-    currentYear
-  } = stats;
+   const {
+      name,
+      totalCommitsThisYear,
+      totalContributionsThisYear,
+      totalContributionsAllTime,
+      totalPRs,
+      mergedPRs,
+      totalIssues,
+      languages,
+      currentStreak,
+      longestStreak,
+      currentYear
+   } = stats;
 
-  const themeName = options.theme || 'light';
-  const theme = themes[themeName] || themes.light;
+   const themeName = options.theme || 'light';
+   const theme = themes[themeName] || themes.light;
 
-  const cardWidth = 450;
-  const cardHeight = 260; // Increased height slightly for better spacing
+   const cardWidth = 580;
+   const cardHeight = 285; // Increased height for stacked streaks
 
-  const styles = `
+   const styles = `
     .header { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${theme.title}; }
     .stat { font: 600 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${theme.text}; }
     .label { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${theme.secondary}; }
@@ -29,17 +29,17 @@ export function renderSVG(stats, options = {}) {
     .icon { color: ${theme.icon}; }
   `;
 
-  // Helper to render language bars
-  const langBars = languages.map((lang, index) => {
-    return `
+   // Language bars helper
+   const langBars = languages.map((lang, index) => {
+      return `
         <g transform="translate(0, ${index * 20})">
-           <text x="260" y="10" class="lang-name">${lang.name} (${lang.percentage}%)</text>
-           <rect x="360" y="2" width="${lang.percentage}" height="8" rx="2" fill="${lang.color || '#ccc'}" />
+           <text x="360" y="10" class="lang-name">${lang.name} (${lang.percentage}%)</text>
+           <rect x="460" y="2" width="${lang.percentage}" height="8" rx="2" fill="${lang.color || '#ccc'}" />
         </g>
      `;
-  }).join('');
+   }).join('');
 
-  return `
+   return `
     <svg width="${cardWidth}" height="${cardHeight}" viewBox="0 0 ${cardWidth} ${cardHeight}" xmlns="http://www.w3.org/2000/svg">
       <style>
         ${styles}
@@ -52,13 +52,13 @@ export function renderSVG(stats, options = {}) {
 
       <g transform="translate(25, 65)">
         
-        <!-- Total Contributions -->
+        <!-- Contributions -->
         <g transform="translate(0, 0)">
            <g class="icon" transform="scale(0.8)">${icons.flame}</g>
            <text x="25" y="10" class="stat">Total Contributions: ${totalContributionsAllTime}</text>
         </g>
 
-        <!-- Current Year Contributions -->
+        <!-- Current Year -->
         <g transform="translate(0, 25)">
            <g class="icon" transform="scale(0.8)">${icons.calendar}</g>
            <text x="25" y="10" class="stat">Contributions in ${currentYear}: ${totalContributionsThisYear}</text>
@@ -70,7 +70,7 @@ export function renderSVG(stats, options = {}) {
            <text x="25" y="10" class="stat">Commits in ${currentYear}: ${totalCommitsThisYear}</text>
         </g>
 
-        <!-- Total PRs -->
+        <!-- PRs -->
         <g transform="translate(0, 75)">
            <g class="icon" transform="scale(0.8)">${icons.pr}</g>
            <text x="25" y="10" class="stat">Total PRs: ${totalPRs}</text>
@@ -92,13 +92,16 @@ export function renderSVG(stats, options = {}) {
         <g transform="translate(0, 150)">
             <g class="icon" transform="scale(0.8)">${icons.flame}</g> 
             <text x="25" y="10" class="stat">Current Streak: ${currentStreak}</text>
-            <text x="160" y="10" class="stat">Longest: ${longestStreak}</text>
+        </g>
+        <g transform="translate(0, 175)">
+            <g class="icon" transform="scale(0.8)">${icons.flame}</g> 
+            <text x="25" y="10" class="stat">Longest Streak: ${longestStreak}</text>
         </g>
       </g>
 
-      <!-- Languages column -->
+      <!-- Languages -->
       <g transform="translate(0, 35)">
-         <text x="260" y="0" class="header">Top Languages</text>
+         <text x="360" y="0" class="header">Top Languages</text>
          <g transform="translate(0, 25)">
              ${langBars}
          </g>
